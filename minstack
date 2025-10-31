@@ -1,0 +1,39 @@
+#include <iostream>
+#include <stack>
+using namespace std;
+
+class MinStack {
+private:
+    stack<int> mainStack;    // holds all elemen
+    stack<int> minStack;     // keeps track of current min
+
+public:
+    MinStack() {
+        // constructor 
+    }
+
+    void push(int val) {
+        mainStack.push(val);
+
+        if (minStack.empty() || val <= minStack.top()){
+            minStack.push(val);
+        }
+    }
+
+    void pop() {
+        if (mainStack.empty()) return;
+        
+        if (mainStack.top() == minStack.top()){
+            minStack.pop();
+        }
+        mainStack.pop();
+    }
+
+    int top() {
+        return mainStack.top();
+    }
+
+    int getMin() {
+        return minStack.top();
+    }
+};
